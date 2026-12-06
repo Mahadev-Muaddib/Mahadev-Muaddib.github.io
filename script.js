@@ -45,7 +45,7 @@ if ('IntersectionObserver' in window) {
       target.classList.toggle('motion-visible', isIntersecting);
     });
   });
-  document.querySelectorAll('.orbit-art, .project-art').forEach((element) => {
+  document.querySelectorAll('.orbit-art, .project-art, .portrait-space').forEach((element) => {
     illustrationObserver.observe(element);
   });
 }

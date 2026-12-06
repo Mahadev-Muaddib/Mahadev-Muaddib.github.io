@@ -67,7 +67,36 @@
       <div class="about-profile">
         <div class="section-label"><span>01 / THE PERSON</span><span class="small-star" aria-hidden="true">✳</span></div>
         <figure class="about-portrait">
-          <div class="portrait-frame"><img src="assets/mahadev-portrait.jpg" alt="Mahadev in a white shirt in front of Mysore Palace" width="932" height="2048" loading="lazy" decoding="async"></div>
+          <svg class="portrait-space" viewBox="0 0 320 390" role="img" aria-labelledby="portrait-title portrait-description">
+            <title id="portrait-title">Mahadev, among the stars</title>
+            <desc id="portrait-description">A cutout of Mahadev's original photograph surrounded by a terracotta planet, orbital paths and stars.</desc>
+            <defs>
+              <radialGradient id="portrait-planet" cx="30%" cy="24%" r="85%"><stop stop-color="#E6B294"/><stop offset=".5" stop-color="#C4673F"/><stop offset="1" stop-color="#633D2E"/></radialGradient>
+              <radialGradient id="portrait-space-glow"><stop stop-color="#484039"/><stop offset="1" stop-color="#2A2522"/></radialGradient>
+              <!-- This outline clips the original photo; it never redraws the person. -->
+              <clipPath id="portrait-silhouette">
+                <path clip-rule="evenodd" d="M143 126 Q137 114 147 107 Q142 95 156 91 Q152 83 170 82 Q164 71 178 69 Q174 56 187 54 Q196 43 206 54 Q214 49 223 53 Q232 44 241 51 Q249 47 258 54 Q271 48 278 62 Q290 59 291 76 Q303 72 301 90 Q314 91 310 105 Q320 110 317 123 Q324 134 317 148 L307 165 Q312 179 306 191 L298 209 L296 235 Q311 239 316 258 L321 277 L352 285 Q377 290 395 301 Q418 313 434 339 Q448 359 453 389 L465 418 Q479 437 479 453 Q485 467 478 479 Q484 492 479 507 L474 530 L461 530 Q449 561 431 584 L414 610 Q410 631 403 646 Q389 661 373 656 L359 651 L359 680 Q368 714 357 740 Q367 792 366 849 L367 1000 L63 1000 L72 913 L62 906 Q49 904 48 889 Q42 879 44 862 L43 830 L40 786 L35 739 L31 692 L29 641 L23 638 L22 613 Q17 599 25 585 L24 565 Q19 554 26 540 Q17 526 26 513 Q19 503 25 488 Q20 476 29 461 L36 424 Q42 391 53 362 Q64 331 82 317 Q97 306 118 302 L139 294 L166 275 L170 260 L181 245 L184 220 Q174 212 168 200 Q158 194 158 181 Q150 170 159 161 Q146 155 145 142 Z M382 440 Q391 474 391 514 Q385 547 356 585 L362 565 Q376 525 382 440 Z M97 645 L92 708 L88 721 L86 691 L91 649 Z M211 866 Q221 925 247 1000 L187 1000 Q197 925 211 866 Z"/>
+              </clipPath>
+              <linearGradient id="portrait-fade" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="white"/><stop offset=".88" stop-color="white"/><stop offset="1" stop-color="black"/></linearGradient>
+              <mask id="portrait-bottom-fade" maskUnits="userSpaceOnUse" x="0" y="0" width="500" height="1000"><rect width="500" height="1000" fill="url(#portrait-fade)"/></mask>
+            </defs>
+            <circle cx="157" cy="202" r="132" fill="url(#portrait-space-glow)"/>
+            <g fill="none" stroke="#8C7B6B" stroke-width=".7">
+              <circle class="portrait-orbit" cx="157" cy="202" r="149" stroke-dasharray="2 8"/>
+              <ellipse cx="157" cy="202" rx="112" ry="158" transform="rotate(28 157 202)" stroke-opacity=".4"/>
+              <ellipse cx="157" cy="245" rx="150" ry="45" transform="rotate(-24 157 245)"/>
+            </g>
+            <g class="portrait-stars" fill="#E6DDD1"><circle cx="54" cy="205" r="1.5"/><circle cx="229" cy="117" r="1.5"/><circle cx="261" cy="208" r="2"/><circle cx="240" cy="286" r="1.4"/><circle cx="82" cy="283" r="1"/><circle cx="187" cy="88" r="1"/></g>
+            <circle cx="83" cy="151" r="46" fill="url(#portrait-planet)"/>
+            <ellipse cx="83" cy="151" rx="62" ry="15" transform="rotate(-30 83 151)" fill="none" stroke="#E6DDD1" stroke-width=".8" stroke-opacity=".6"/>
+            <g transform="translate(75 52) scale(.3)" mask="url(#portrait-bottom-fade)">
+              <image href="assets/mahadev-portrait.jpg" x="-280" y="-700" width="932" height="2048" clip-path="url(#portrait-silhouette)"/>
+            </g>
+            <path d="M26 293C61 317 164 278 236 231S300 177 291 180" fill="none" stroke="#E6DDD1" stroke-width="1"/>
+            <circle cx="244" cy="225" r="4" fill="#F6F2EC"/><circle cx="244" cy="225" r="10" fill="none" stroke="#E6DDD1" stroke-opacity=".4"/>
+            <g fill="none" stroke="#C4673F" stroke-width="1.2"><path d="M254 48v20m-10-10h20M43 326v14m-7-7h14"/><circle cx="254" cy="58" r="17" stroke-opacity=".35"/></g>
+            <path d="M49 81v12m-6-6h12M276 308v10m-5-5h10" stroke="#8C7B6B" stroke-width="1"/>
+          </svg>
           <figcaption>MAHADEV A <span class="serif">Always curious.</span></figcaption>
         </figure>
       </div>
