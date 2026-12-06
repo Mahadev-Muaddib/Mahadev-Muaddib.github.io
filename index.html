@@ -73,10 +73,15 @@
             <defs>
               <radialGradient id="portrait-planet" cx="30%" cy="24%" r="85%"><stop stop-color="#E6B294"/><stop offset=".5" stop-color="#C4673F"/><stop offset="1" stop-color="#633D2E"/></radialGradient>
               <radialGradient id="portrait-space-glow"><stop stop-color="#484039"/><stop offset="1" stop-color="#2A2522"/></radialGradient>
-              <!-- This outline clips the original photo; it never redraws the person. -->
-              <clipPath id="portrait-silhouette">
-                <path clip-rule="evenodd" d="M143 126 Q137 114 147 107 Q142 95 156 91 Q152 83 170 82 Q164 71 178 69 Q174 56 187 54 Q196 43 206 54 Q214 49 223 53 Q232 44 241 51 Q249 47 258 54 Q271 48 278 62 Q290 59 291 76 Q303 72 301 90 Q314 91 310 105 Q320 110 317 123 Q324 134 317 148 L307 165 Q312 179 306 191 L298 209 L296 235 Q311 239 316 258 L321 277 L352 285 Q377 290 395 301 Q418 313 434 339 Q448 359 453 389 L465 418 Q479 437 479 453 Q485 467 478 479 Q484 492 479 507 L474 530 L461 530 Q449 561 431 584 L414 610 Q410 631 403 646 Q389 661 373 656 L359 651 L359 680 Q368 714 357 740 Q367 792 366 849 L367 1000 L63 1000 L72 913 L62 906 Q49 904 48 889 Q42 879 44 862 L43 830 L40 786 L35 739 L31 692 L29 641 L23 638 L22 613 Q17 599 25 585 L24 565 Q19 554 26 540 Q17 526 26 513 Q19 503 25 488 Q20 476 29 461 L36 424 Q42 391 53 362 Q64 331 82 317 Q97 306 118 302 L139 294 L166 275 L170 260 L181 245 L184 220 Q174 212 168 200 Q158 194 158 181 Q150 170 159 161 Q146 155 145 142 Z M382 440 Q391 474 391 514 Q385 547 356 585 L362 565 Q376 525 382 440 Z M97 645 L92 708 L88 721 L86 691 L91 649 Z M211 866 Q221 925 247 1000 L187 1000 Q197 925 211 866 Z"/>
-              </clipPath>
+              <!-- Tighten the refined outline by four source pixels to remove
+                   background fringes without changing the original photo. -->
+              <filter id="portrait-edge-cleanup" filterUnits="userSpaceOnUse" x="0" y="0" width="500" height="1000" color-interpolation-filters="sRGB">
+                <feMorphology operator="erode" radius="4"/>
+                <feGaussianBlur stdDeviation=".35"/>
+              </filter>
+              <mask id="portrait-silhouette" maskUnits="userSpaceOnUse" x="0" y="0" width="500" height="1000">
+                <path fill="white" fill-rule="evenodd" filter="url(#portrait-edge-cleanup)" d="M147 128 Q143 115 153 108 Q149 99 161 95 Q160 86 176 85 Q172 75 182 73 Q180 62 191 60 Q199 54 207 59 Q216 54 226 58 Q234 52 243 57 Q251 53 260 60 Q271 56 277 67 Q287 66 287 80 Q299 80 297 94 Q309 97 306 108 Q316 114 313 126 Q320 136 313 149 L303 166 Q307 179 301 191 L293 207 L288 219 L288 237 Q305 242 311 260 L317 278 L351 288 Q376 292 393 303 Q416 316 431 340 Q445 360 450 390 L462 419 Q475 437 476 454 Q481 467 475 479 Q480 492 476 506 L471 526 L459 526 Q447 558 428 582 L410 607 Q405 627 397 640 Q385 652 372 652 L355 647 L356 680 Q365 713 354 740 Q364 792 363 849 L363 1000 L67 1000 L76 911 L65 902 Q54 901 53 888 Q47 878 48 862 L47 830 L44 786 L39 739 L35 692 L32 640 L26 635 L25 613 Q21 599 28 585 L27 565 Q23 554 29 540 Q21 526 29 513 Q23 503 28 488 Q24 476 32 461 L39 424 Q45 391 56 362 Q66 334 84 320 Q99 309 119 305 L141 297 L169 277 L173 262 L184 247 L187 219 Q177 211 171 198 Q161 192 162 180 Q155 171 162 161 Q150 153 149 141 Z M377 432 Q390 466 396 493 L403 513 Q398 548 365 591 L348 593 Q368 552 374 519 Q378 475 377 432 Z M101 641 L95 710 L88 729 L83 692 L88 644 Z M209 861 Q222 925 251 1000 L183 1000 Q196 921 209 861 Z"/>
+              </mask>
               <linearGradient id="portrait-fade" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="white"/><stop offset=".88" stop-color="white"/><stop offset="1" stop-color="black"/></linearGradient>
               <mask id="portrait-bottom-fade" maskUnits="userSpaceOnUse" x="0" y="0" width="500" height="1000"><rect width="500" height="1000" fill="url(#portrait-fade)"/></mask>
             </defs>
@@ -90,7 +95,7 @@
             <circle cx="83" cy="151" r="46" fill="url(#portrait-planet)"/>
             <ellipse cx="83" cy="151" rx="62" ry="15" transform="rotate(-30 83 151)" fill="none" stroke="#E6DDD1" stroke-width=".8" stroke-opacity=".6"/>
             <g transform="translate(75 52) scale(.3)" mask="url(#portrait-bottom-fade)">
-              <image href="assets/mahadev-portrait.jpg" x="-280" y="-700" width="932" height="2048" clip-path="url(#portrait-silhouette)"/>
+              <image href="assets/mahadev-portrait.jpg" x="-280" y="-700" width="932" height="2048" mask="url(#portrait-silhouette)"/>
             </g>
             <path d="M26 293C61 317 164 278 236 231S300 177 291 180" fill="none" stroke="#E6DDD1" stroke-width="1"/>
             <circle cx="244" cy="225" r="4" fill="#F6F2EC"/><circle cx="244" cy="225" r="10" fill="none" stroke="#E6DDD1" stroke-opacity=".4"/>
