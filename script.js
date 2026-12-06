@@ -31,7 +31,7 @@ if ('IntersectionObserver' in window) {
     });
   }, { threshold: 0.08 });
 
-  document.querySelectorAll('.hero-copy > *, .hero-visual, .hero-foot, .section-label, .about-portrait, .about-content > h2, .about-columns > p, .about-facts > div, .section-heading, .project, .interest-grid > article, .contact-copy, .contact-details, .site-footer').forEach((element) => {
+  document.querySelectorAll('.hero-copy > *, .hero-visual, .hero-foot, .section-label, .about-illustration, .about-content > h2, .about-columns > p, .about-facts > div, .section-heading, .project, .interest-grid > article, .contact-copy, .contact-details, .site-footer').forEach((element) => {
     if (element.matches('.hero-copy > *, .about-facts > div, .interest-grid > article')) {
       const index = Array.from(element.parentElement.children).indexOf(element);
       element.dataset.revealDelay = String(index * 75);
@@ -43,9 +43,10 @@ if ('IntersectionObserver' in window) {
   const illustrationObserver = new IntersectionObserver((entries) => {
     entries.forEach(({ target, isIntersecting }) => {
       target.classList.toggle('motion-visible', isIntersecting);
+      if (isIntersecting) target.classList.add('has-entered');
     });
   });
-  document.querySelectorAll('.orbit-art, .project-art, .portrait-space').forEach((element) => {
+  document.querySelectorAll('.orbit-art, .project-art, .about-art-space').forEach((element) => {
     illustrationObserver.observe(element);
   });
 }
@@ -56,6 +57,71 @@ reducedMotion.addEventListener('change', () => {
     activeReveals.clear();
   }
 });
+
+// Update the progress line only when scrolling or the document size changes.
+let progressFrame = 0;
+const updateProgress = () => {
+  progressFrame = 0;
+  const distance = document.documentElement.scrollHeight - window.innerHeight;
+  const progress = distance > 0 ? Math.min(1, Math.max(0, window.scrollY / distance)) : 0;
+  document.documentElement.style.setProperty('--scroll-progress', progress);
+};
+const scheduleProgress = () => {
+  if (!progressFrame) progressFrame = requestAnimationFrame(updateProgress);
+};
+window.addEventListener('scroll', scheduleProgress, { passive: true });
+window.addEventListener('resize', scheduleProgress);
+if ('ResizeObserver' in window) new ResizeObserver(scheduleProgress).observe(document.body);
+updateProgress();
+
+// Keep pointer effects inside the illustrations, with no idle animation loop.
+const finePointer = window.matchMedia('(hover: hover) and (pointer: fine)');
+const resetArtEffects = [];
+document.querySelectorAll('.orbit-art, .project-art').forEach((art) => {
+  let pointerFrame = 0;
+  let pointerX = 0;
+  let pointerY = 0;
+
+  const reset = () => {
+    cancelAnimationFrame(pointerFrame);
+    pointerFrame = 0;
+    art.classList.remove('pointer-active');
+    ['--pointer-x', '--pointer-y', '--tilt-x', '--tilt-y'].forEach((property) => {
+      art.style.removeProperty(property);
+    });
+  };
+  resetArtEffects.push(reset);
+
+  art.addEventListener('pointermove', (event) => {
+    if (reducedMotion.matches || !finePointer.matches || event.pointerType === 'touch') return;
+    pointerX = event.clientX;
+    pointerY = event.clientY;
+    if (pointerFrame) return;
+    pointerFrame = requestAnimationFrame(() => {
+      pointerFrame = 0;
+      const bounds = art.getBoundingClientRect();
+      const x = Math.min(1, Math.max(0, (pointerX - bounds.left) / bounds.width));
+      const y = Math.min(1, Math.max(0, (pointerY - bounds.top) / bounds.height));
+      art.style.setProperty('--pointer-x', `${x * 100}%`);
+      art.style.setProperty('--pointer-y', `${y * 100}%`);
+      art.style.setProperty('--tilt-x', `${(0.5 - y) * 5}deg`);
+      art.style.setProperty('--tilt-y', `${(x - 0.5) * 5}deg`);
+      art.classList.add('pointer-active');
+    });
+  }, { passive: true });
+  art.addEventListener('pointerleave', reset);
+  art.addEventListener('pointercancel', reset);
+});
+
+const resetAllArtEffects = () => resetArtEffects.forEach((reset) => reset());
+reducedMotion.addEventListener('change', resetAllArtEffects);
+finePointer.addEventListener('change', resetAllArtEffects);
+const syncMotionVisibility = () => {
+  document.body.classList.toggle('motion-paused', document.hidden);
+  if (document.hidden) resetAllArtEffects();
+};
+document.addEventListener('visibilitychange', syncMotionVisibility);
+syncMotionVisibility();
 
 // Keyboard navigation should always reveal a focused control immediately.
 document.addEventListener('focusin', (event) => {

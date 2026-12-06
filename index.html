@@ -49,8 +49,10 @@
             <circle cx="300" cy="310" r="285" fill="url(#halo)"/>
             <g fill="#E6DDD1"><circle cx="68" cy="101" r="1.5"/><circle cx="482" cy="153" r="2"/><circle cx="540" cy="431" r="1.5"/><circle cx="104" cy="520" r="1.6"/><circle cx="226" cy="81" r="1.5"/><circle cx="407" cy="545" r="2"/><circle cx="510" cy="74" r="1"/><circle cx="60" cy="350" r="1"/><circle cx="343" cy="587" r="1"/></g>
             <g fill="none" stroke="#8C7B6B" stroke-width=".8"><circle cx="300" cy="310" r="218" stroke-dasharray="2 8"/><ellipse cx="300" cy="310" rx="269" ry="125" transform="rotate(-38 300 310)"/><ellipse cx="300" cy="310" rx="187" ry="263" transform="rotate(-38 300 310)" stroke-opacity=".5"/></g>
+            <g class="hero-planet">
             <circle cx="300" cy="310" r="133" fill="url(#planet)"/>
             <g clip-path="url(#planet-clip)" fill="none" stroke="#F6F2EC" stroke-opacity=".23" stroke-width=".8" transform="rotate(-25 300 310)"><ellipse cx="300" cy="310" rx="106" ry="133"/><ellipse cx="300" cy="310" rx="62" ry="133"/><path d="M300 175v270"/><ellipse cx="300" cy="242" rx="120" ry="31"/><ellipse cx="300" cy="286" rx="133" ry="38"/><ellipse cx="300" cy="334" rx="133" ry="38"/><ellipse cx="300" cy="378" rx="120" ry="31"/></g>
+            </g>
             <path d="M88 449C144 488 284 426 399 336S564 156 512 171" fill="none" stroke="#E6DDD1" stroke-width="1.2"/>
             <g class="orbital-marker"><circle cx="469" cy="235" r="7" fill="#F6F2EC"/><circle cx="469" cy="235" r="17" fill="none" stroke="#F6F2EC" stroke-opacity=".3"/></g>
             <path d="M116 184h22m-11-11v22M454 470h16m-8-8v16" stroke="#C4673F" stroke-width="1.5"/>
@@ -66,43 +68,29 @@
     <section id="about" class="about section wrap" aria-labelledby="about-heading">
       <div class="about-profile">
         <div class="section-label"><span>01 / THE PERSON</span><span class="small-star" aria-hidden="true">✳</span></div>
-        <figure class="about-portrait">
-          <svg class="portrait-space" viewBox="0 0 320 390" role="img" aria-labelledby="portrait-title portrait-description">
-            <title id="portrait-title">Mahadev, among the stars</title>
-            <desc id="portrait-description">A cutout of Mahadev's original photograph surrounded by a terracotta planet, orbital paths and stars.</desc>
+        <figure class="about-illustration">
+          <svg class="about-art-space" viewBox="0 0 320 390" role="img" aria-labelledby="about-art-title about-art-description">
+            <title id="about-art-title">An open universe</title>
+            <desc id="about-art-description">A terracotta planet, orbital paths and stars against a charcoal sky.</desc>
             <defs>
-              <radialGradient id="portrait-planet" cx="30%" cy="24%" r="85%"><stop stop-color="#E6B294"/><stop offset=".5" stop-color="#C4673F"/><stop offset="1" stop-color="#633D2E"/></radialGradient>
-              <radialGradient id="portrait-space-glow"><stop stop-color="#484039"/><stop offset="1" stop-color="#2A2522"/></radialGradient>
-              <!-- Tighten the refined outline by four source pixels to remove
-                   background fringes without changing the original photo. -->
-              <filter id="portrait-edge-cleanup" filterUnits="userSpaceOnUse" x="0" y="0" width="500" height="1000" color-interpolation-filters="sRGB">
-                <feMorphology operator="erode" radius="4"/>
-                <feGaussianBlur stdDeviation=".35"/>
-              </filter>
-              <mask id="portrait-silhouette" maskUnits="userSpaceOnUse" x="0" y="0" width="500" height="1000">
-                <path fill="white" fill-rule="evenodd" filter="url(#portrait-edge-cleanup)" d="M147 128 Q143 115 153 108 Q149 99 161 95 Q160 86 176 85 Q172 75 182 73 Q180 62 191 60 Q199 54 207 59 Q216 54 226 58 Q234 52 243 57 Q251 53 260 60 Q271 56 277 67 Q287 66 287 80 Q299 80 297 94 Q309 97 306 108 Q316 114 313 126 Q320 136 313 149 L303 166 Q307 179 301 191 L293 207 L288 219 L288 237 Q305 242 311 260 L317 278 L351 288 Q376 292 393 303 Q416 316 431 340 Q445 360 450 390 L462 419 Q475 437 476 454 Q481 467 475 479 Q480 492 476 506 L471 526 L459 526 Q447 558 428 582 L410 607 Q405 627 397 640 Q385 652 372 652 L355 647 L356 680 Q365 713 354 740 Q364 792 363 849 L363 1000 L67 1000 L76 911 L65 902 Q54 901 53 888 Q47 878 48 862 L47 830 L44 786 L39 739 L35 692 L32 640 L26 635 L25 613 Q21 599 28 585 L27 565 Q23 554 29 540 Q21 526 29 513 Q23 503 28 488 Q24 476 32 461 L39 424 Q45 391 56 362 Q66 334 84 320 Q99 309 119 305 L141 297 L169 277 L173 262 L184 247 L187 219 Q177 211 171 198 Q161 192 162 180 Q155 171 162 161 Q150 153 149 141 Z M377 432 Q390 466 396 493 L403 513 Q398 548 365 591 L348 593 Q368 552 374 519 Q378 475 377 432 Z M101 641 L95 710 L88 729 L83 692 L88 644 Z M209 861 Q222 925 251 1000 L183 1000 Q196 921 209 861 Z"/>
-              </mask>
-              <linearGradient id="portrait-fade" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="white"/><stop offset=".88" stop-color="white"/><stop offset="1" stop-color="black"/></linearGradient>
-              <mask id="portrait-bottom-fade" maskUnits="userSpaceOnUse" x="0" y="0" width="500" height="1000"><rect width="500" height="1000" fill="url(#portrait-fade)"/></mask>
+              <radialGradient id="about-art-planet" cx="30%" cy="24%" r="85%"><stop stop-color="#E6B294"/><stop offset=".5" stop-color="#C4673F"/><stop offset="1" stop-color="#633D2E"/></radialGradient>
+              <radialGradient id="about-art-space-glow"><stop stop-color="#484039"/><stop offset="1" stop-color="#2A2522"/></radialGradient>
             </defs>
-            <circle cx="157" cy="202" r="132" fill="url(#portrait-space-glow)"/>
+            <circle cx="157" cy="202" r="132" fill="url(#about-art-space-glow)"/>
             <g fill="none" stroke="#8C7B6B" stroke-width=".7">
-              <circle class="portrait-orbit" cx="157" cy="202" r="149" stroke-dasharray="2 8"/>
+              <circle class="about-art-orbit" cx="157" cy="202" r="149" stroke-dasharray="2 8"/>
               <ellipse cx="157" cy="202" rx="112" ry="158" transform="rotate(28 157 202)" stroke-opacity=".4"/>
               <ellipse cx="157" cy="245" rx="150" ry="45" transform="rotate(-24 157 245)"/>
             </g>
-            <g class="portrait-stars" fill="#E6DDD1"><circle cx="54" cy="205" r="1.5"/><circle cx="229" cy="117" r="1.5"/><circle cx="261" cy="208" r="2"/><circle cx="240" cy="286" r="1.4"/><circle cx="82" cy="283" r="1"/><circle cx="187" cy="88" r="1"/></g>
-            <circle cx="83" cy="151" r="46" fill="url(#portrait-planet)"/>
+            <g class="about-art-stars" fill="#E6DDD1"><circle cx="54" cy="205" r="1.5"/><circle cx="229" cy="117" r="1.5"/><circle cx="261" cy="208" r="2"/><circle cx="240" cy="286" r="1.4"/><circle cx="82" cy="283" r="1"/><circle cx="187" cy="88" r="1"/></g>
+            <circle cx="83" cy="151" r="46" fill="url(#about-art-planet)"/>
             <ellipse cx="83" cy="151" rx="62" ry="15" transform="rotate(-30 83 151)" fill="none" stroke="#E6DDD1" stroke-width=".8" stroke-opacity=".6"/>
-            <g transform="translate(75 52) scale(.3)" mask="url(#portrait-bottom-fade)">
-              <image href="assets/mahadev-portrait.jpg" x="-280" y="-700" width="932" height="2048" mask="url(#portrait-silhouette)"/>
-            </g>
             <path d="M26 293C61 317 164 278 236 231S300 177 291 180" fill="none" stroke="#E6DDD1" stroke-width="1"/>
             <circle cx="244" cy="225" r="4" fill="#F6F2EC"/><circle cx="244" cy="225" r="10" fill="none" stroke="#E6DDD1" stroke-opacity=".4"/>
             <g fill="none" stroke="#C4673F" stroke-width="1.2"><path d="M254 48v20m-10-10h20M43 326v14m-7-7h14"/><circle cx="254" cy="58" r="17" stroke-opacity=".35"/></g>
             <path d="M49 81v12m-6-6h12M276 308v10m-5-5h10" stroke="#8C7B6B" stroke-width="1"/>
           </svg>
-          <figcaption>MAHADEV A <span class="serif">Always curious.</span></figcaption>
+          <figcaption>KEEP LOOKING UP <span class="serif">Always curious.</span></figcaption>
         </figure>
       </div>
       <div class="about-content"><h2 id="about-heading">Still at the beginning.<br><span class="serif">Already looking beyond.</span></h2>
@@ -117,7 +105,8 @@
           <div class="project-art-top"><span><span class="status-dot" aria-hidden="true"></span> ARGUS / SKY OBSERVATORY</span><span>01 — FIELD OF VIEW</span></div>
           <svg viewBox="0 0 650 480" aria-hidden="true"><defs><radialGradient id="skyglow"><stop stop-color="#8C7B6B" stop-opacity=".2"/><stop offset="1" stop-color="#2A2522" stop-opacity="0"/></radialGradient></defs><circle cx="325" cy="240" r="220" fill="url(#skyglow)"/>
             <g fill="none" stroke="#E6DDD1" stroke-opacity=".15"><circle cx="325" cy="240" r="65"/><circle cx="325" cy="240" r="125"/><circle cx="325" cy="240" r="190"/><path d="M325 22v436M107 240h436M171 86l308 308M171 394 479 86"/><ellipse cx="325" cy="240" rx="190" ry="65" transform="rotate(-25 325 240)"/></g>
-            <path d="m146 311 93-111 88 59 87-143 86 99-103 141-70-97-88-59" fill="none" stroke="#C4673F" stroke-opacity=".8"/>
+            <g class="sky-scan"><path d="M325 240V50A190 190 0 0 1 459 106Z" fill="#C4673F" opacity=".08"/><path d="M325 240V50" stroke="#C4673F" stroke-opacity=".3" stroke-width="1"/></g>
+            <path class="constellation-line" pathLength="1" d="m146 311 93-111 88 59 87-143 86 99-103 141-70-97-88-59" fill="none" stroke="#C4673F" stroke-opacity=".8"/>
             <g fill="#E6DDD1"><circle cx="146" cy="311" r="3"/><circle cx="239" cy="200" r="4"/><circle cx="327" cy="259" r="4"/><circle cx="414" cy="116" r="5"/><circle cx="500" cy="215" r="3"/><circle cx="397" cy="356" r="3"/><circle cx="166" cy="119" r="1.5"/><circle cx="285" cy="89" r="2"/><circle cx="448" cy="296" r="1.5"/><circle cx="214" cy="368" r="2"/><circle cx="534" cy="125" r="1.5"/><circle cx="95" cy="210" r="1.5"/><circle cx="330" cy="400" r="2"/><circle cx="560" cy="363" r="1.5"/></g>
             <g fill="none" stroke="#C4673F"><circle cx="414" cy="116" r="16"/><path d="M414 92v-10m0 58v10m-24-34h-10m58 0h10"/></g>
             <g font-family="monospace" font-size="9" fill="#8C7B6B" letter-spacing="2"><text x="319" y="16">N</text><text x="550" y="244">E</text><text x="319" y="476">S</text><text x="89" y="244">W</text></g>
