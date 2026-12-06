@@ -31,7 +31,7 @@ if ('IntersectionObserver' in window) {
     });
   }, { threshold: 0.08 });
 
-  document.querySelectorAll('.hero-copy > *, .hero-visual, .hero-foot, .section-label, .about-content > h2, .about-columns > p, .about-facts > div, .section-heading, .project, .interest-grid > article, .contact-copy, .contact-details, .site-footer').forEach((element) => {
+  document.querySelectorAll('.hero-copy > *, .hero-visual, .hero-foot, .section-label, .about-portrait, .about-content > h2, .about-columns > p, .about-facts > div, .section-heading, .project, .interest-grid > article, .contact-copy, .contact-details, .site-footer').forEach((element) => {
     if (element.matches('.hero-copy > *, .about-facts > div, .interest-grid > article')) {
       const index = Array.from(element.parentElement.children).indexOf(element);
       element.dataset.revealDelay = String(index * 75);
